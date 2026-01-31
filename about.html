@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Creators | Lumina Creative</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        lumina: {
+                            bg: '#0f0c29',
+                            dark: '#302b63',
+                            purple: '#24243e',
+                            orange: '#ff4b1f',
+                            pink: '#ff9068',
+                            card: 'rgba(255, 255, 255, 0.05)'
+                        }
+                    },
+                    fontFamily: {
+                        display: ['"Clash Display"', 'sans-serif'],
+                        body: ['"Satoshi"', 'sans-serif']
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                        'marquee': 'marquee 30s linear infinite',
+                        'marquee-reverse': 'marquee-reverse 30s linear infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        },
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-100%)' },
+                        },
+                        'marquee-reverse': {
+                            '0%': { transform: 'translateX(-100%)' },
+                            '100%': { transform: 'translateX(0%)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { cursor: none; background: #0f0c29; color: white; }
+        
+        /* Custom Cursor */
+        .cursor-outer { position: fixed; top: 0; left: 0; width: 40px; height: 40px; border: 2px solid #ff9068; border-radius: 50%; pointer-events: none; z-index: 9999; transition: transform 0.1s ease-out; mix-blend-mode: difference; }
+        .cursor-inner { position: fixed; top: 0; left: 0; width: 8px; height: 8px; background: #ff4b1f; border-radius: 50%; pointer-events: none; z-index: 9999; }
+        
+        .mesh-bg { background: linear-gradient(to bottom, #0f0c29, #302b63, #0f0c29); position: fixed; inset: 0; z-index: -2; }
+        
+        /* Blobs */
+        .blob { position: absolute; filter: blur(80px); opacity: 0.5; z-index: -1; animation: blob 10s infinite alternate; }
+        .blob-1 { top: 20%; left: 20%; width: 400px; height: 400px; background: #ff4b1f; }
+        .blob-2 { bottom: 20%; right: 20%; width: 400px; height: 400px; background: #800080; }
+
+        .glass-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.1); transition: all 0.3s ease; }
+        
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        .text-outline { -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3); color: transparent; }
+    </style>
+</head>
+<body class="font-body antialiased selection:bg-lumina-orange selection:text-white">
+
+    <div class="mesh-bg"></div>
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+
+    <div class="cursor-outer hidden md:block"></div>
+    <div class="cursor-inner hidden md:block"></div>
+
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+        <div class="max-w-[1400px] mx-auto flex justify-between items-center px-6 py-6">
+            <a href="index.html" class="flex items-center gap-2 group">
+                <i class="fa-solid fa-bolt text-3xl text-lumina-orange group-hover:animate-pulse"></i>
+                <span class="font-display text-2xl font-bold tracking-wider">LUMINA<span class="text-lumina-pink">.</span></span>
+            </a>
+
+            <div class="hidden lg:flex items-center bg-white/5 backdrop-blur-md rounded-full px-8 py-3 border border-white/10">
+                <ul class="flex gap-8 text-sm font-bold uppercase tracking-widest text-white/80">
+                    <li><a href="index.html" class="hover:text-lumina-pink transition">Home</a></li>
+                    <li><a href="about.html" class="text-white border-b-2 border-lumina-orange pb-1">Agency</a></li>
+                    <li><a href="services.html" class="hover:text-lumina-pink transition">Services</a></li>
+                    <li><a href="work.html" class="hover:text-lumina-pink transition">Work</a></li>
+                    <li><a href="pricing.html" class="hover:text-lumina-pink transition">Pricing</a></li>
+                    <li><a href="insights.html" class="hover:text-lumina-pink transition">Insights</a></li>
+                </ul>
+            </div>
+
+            <div class="flex items-center gap-4">
+                <a href="contact.html" class="relative px-8 py-3 bg-gradient-to-r from-lumina-orange to-lumina-pink rounded-full font-bold uppercase tracking-widest text-xs hover:scale-105 transition shadow-[0_0_20px_rgba(255,75,31,0.5)]">
+                    Let's Spark
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="pt-40 pb-20 px-6 relative">
+        <div class="max-w-[1400px] mx-auto grid lg:grid-cols-2 gap-16 items-center reveal active">
+            <div>
+                <span class="text-lumina-orange font-bold text-xs uppercase tracking-widest mb-4 block">The Collective</span>
+                <h1 class="font-display text-6xl md:text-8xl font-bold leading-tight mb-8">
+                    WE ARE THE <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-lumina-pink to-purple-500">ALCHEMISTS.</span>
+                </h1>
+                <p class="text-lg text-white/70 max-w-lg mb-12 leading-relaxed">
+                    A team of dreamers, designers, and developers based in Dhaka. We don't just follow trends; we set them for the Bangladeshi market.
+                </p>
+                <div class="flex items-center gap-4">
+                    <div class="flex -space-x-4">
+                        <img class="w-12 h-12 rounded-full border-2 border-lumina-dark" src="https://randomuser.me/api/portraits/men/32.jpg" alt="">
+                        <img class="w-12 h-12 rounded-full border-2 border-lumina-dark" src="https://randomuser.me/api/portraits/women/44.jpg" alt="">
+                        <img class="w-12 h-12 rounded-full border-2 border-lumina-dark" src="https://randomuser.me/api/portraits/men/86.jpg" alt="">
+                        <div class="w-12 h-12 rounded-full border-2 border-lumina-dark bg-lumina-orange flex items-center justify-center font-bold text-xs">+22</div>
+                    </div>
+                    <p class="text-sm font-bold uppercase tracking-widest text-white/50">Creative Minds</p>
+                </div>
+            </div>
+            <div class="relative">
+                <div class="absolute inset-0 bg-gradient-to-r from-lumina-orange to-purple-500 rounded-full blur-[100px] opacity-20"></div>
+                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=1000" class="relative z-10 rounded-2xl border border-white/10 grayscale hover:grayscale-0 transition duration-700 w-full object-cover h-[600px]">
+            </div>
+        </div>
+    </header>
+
+    <section class="py-24 px-6 relative">
+        <div class="max-w-[1400px] mx-auto relative">
+            <div class="absolute left-0 top-0 bottom-0 w-px bg-gradient-to-b from-lumina-orange via-purple-500 to-transparent md:left-1/2"></div>
+
+            <div class="grid md:grid-cols-2 gap-12 mb-20 relative reveal">
+                <div class="md:text-right pr-12">
+                    <h2 class="font-display text-4xl font-bold text-white mb-2">2021</h2>
+                    <p class="text-lumina-pink font-bold uppercase tracking-widest text-sm mb-4">The Spark</p>
+                    <p class="text-white/60">Founded in a small garage in Uttara. Just two laptops, a spotty internet connection, and a lot of ambition to change Dhaka's ad scene.</p>
+                </div>
+                <div class="absolute left-0 md:left-1/2 -translate-x-1/2 w-4 h-4 bg-lumina-orange rounded-full shadow-[0_0_20px_#ff4b1f]"></div>
+                <div class="hidden md:block"></div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 mb-20 relative reveal">
+                <div class="hidden md:block"></div>
+                <div class="absolute left-0 md:left-1/2 -translate-x-1/2 w-4 h-4 bg-purple-500 rounded-full shadow-[0_0_20px_purple]"></div>
+                <div class="pl-12">
+                    <h2 class="font-display text-4xl font-bold text-white mb-2">2023</h2>
+                    <p class="text-purple-500 font-bold uppercase tracking-widest text-sm mb-4">The Expansion</p>
+                    <p class="text-white/60">Moved to our current HQ in Dhanmondi. Secured our first multinational client and expanded the team to 15 creatives.</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12 relative reveal">
+                <div class="md:text-right pr-12">
+                    <h2 class="font-display text-4xl font-bold text-white mb-2">2026</h2>
+                    <p class="text-lumina-orange font-bold uppercase tracking-widest text-sm mb-4">The Domination</p>
+                    <p class="text-white/60">Awarded "Agency of the Year." Launching our own SaaS products and expanding operations to Chittagong.</p>
+                </div>
+                <div class="absolute left-0 md:left-1/2 -translate-x-1/2 w-4 h-4 bg-white rounded-full shadow-[0_0_20px_white]"></div>
+                <div class="hidden md:block"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6 bg-white/5 border-y border-white/10">
+        <div class="max-w-[1400px] mx-auto">
+            <h2 class="font-display text-4xl md:text-6xl font-bold text-center mb-20">OUR <span class="text-lumina-orange">DNA</span></h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-10 border border-white/10 hover:bg-white/5 transition duration-500 group reveal">
+                    <span class="text-6xl font-display font-bold text-outline group-hover:text-white transition duration-500">01</span>
+                    <h3 class="text-2xl font-bold mt-6 mb-4">Boldness First</h3>
+                    <p class="text-white/60">We don't do safe. Safe doesn't go viral. We push boundaries and challenge the "Bhaiya, make the logo bigger" mentality.</p>
+                </div>
+                <div class="p-10 border border-white/10 hover:bg-white/5 transition duration-500 group reveal" style="transition-delay: 100ms;">
+                    <span class="text-6xl font-display font-bold text-outline group-hover:text-white transition duration-500">02</span>
+                    <h3 class="text-2xl font-bold mt-6 mb-4">Culture Driven</h3>
+                    <p class="text-white/60">We are deeply rooted in Bangladeshi culture. From Rickshaw art to Gen Z slang, we speak the language of the people.</p>
+                </div>
+                <div class="p-10 border border-white/10 hover:bg-white/5 transition duration-500 group reveal" style="transition-delay: 200ms;">
+                    <span class="text-6xl font-display font-bold text-outline group-hover:text-white transition duration-500">03</span>
+                    <h3 class="text-2xl font-bold mt-6 mb-4">Tech Forward</h3>
+                    <p class="text-white/60">Creativity without data is just art. We use advanced analytics and AI to ensure every pixel performs.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 px-6">
+        <div class="max-w-[1400px] mx-auto">
+            <div class="text-center mb-20 reveal">
+                <span class="text-lumina-pink font-bold text-xs uppercase tracking-widest">The Avengers</span>
+                <h2 class="font-display text-5xl font-bold mt-4">MEET THE SQUAD</h2>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <div class="group relative reveal">
+                    <div class="aspect-[3/4] overflow-hidden rounded-2xl relative">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-lumina-bg to-transparent opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-end p-6">
+                            <p class="text-lumina-orange font-bold uppercase text-xs tracking-widest mb-1">Founder & CEO</p>
+                            <h3 class="font-display text-2xl font-bold">Tanvir Hasan</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative reveal" style="transition-delay: 100ms;">
+                    <div class="aspect-[3/4] overflow-hidden rounded-2xl relative">
+                        <img src="https://randomuser.me/api/portraits/women/65.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-lumina-bg to-transparent opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-end p-6">
+                            <p class="text-lumina-pink font-bold uppercase text-xs tracking-widest mb-1">Creative Director</p>
+                            <h3 class="font-display text-2xl font-bold">Nadia Islam</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative reveal" style="transition-delay: 200ms;">
+                    <div class="aspect-[3/4] overflow-hidden rounded-2xl relative">
+                        <img src="https://randomuser.me/api/portraits/men/45.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-lumina-bg to-transparent opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-end p-6">
+                            <p class="text-purple-500 font-bold uppercase text-xs tracking-widest mb-1">Head of Tech</p>
+                            <h3 class="font-display text-2xl font-bold">Rahim Uddin</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="group relative reveal" style="transition-delay: 300ms;">
+                    <div class="aspect-[3/4] overflow-hidden rounded-2xl relative">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" class="w-full h-full object-cover grayscale group-hover:grayscale-0 transition duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-lumina-bg to-transparent opacity-0 group-hover:opacity-100 transition duration-500 flex flex-col justify-end p-6">
+                            <p class="text-blue-500 font-bold uppercase text-xs tracking-widest mb-1">Strategy Lead</p>
+                            <h3 class="font-display text-2xl font-bold">Sarah Khan</h3>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white/5 border-y border-white/10">
+        <div class="max-w-[1400px] mx-auto text-center reveal">
+            <h2 class="font-display text-3xl font-bold mb-12">CURRENT STUDIO VIBE</h2>
+            <div class="grid md:grid-cols-3 gap-12">
+                <div>
+                    <div class="h-4 w-full bg-white/10 rounded-full overflow-hidden mb-4">
+                        <div class="h-full bg-lumina-orange w-[85%] animate-pulse"></div>
+                    </div>
+                    <p class="font-bold text-xl">Caffeine Levels</p>
+                    <p class="text-xs text-white/50">Dangerously High</p>
+                </div>
+                <div>
+                    <div class="h-4 w-full bg-white/10 rounded-full overflow-hidden mb-4">
+                        <div class="h-full bg-lumina-pink w-[92%] animate-pulse"></div>
+                    </div>
+                    <p class="font-bold text-xl">Deadline Chaos</p>
+                    <p class="text-xs text-white/50">Controlled Panic</p>
+                </div>
+                <div>
+                    <div class="h-4 w-full bg-white/10 rounded-full overflow-hidden mb-4">
+                        <div class="h-full bg-purple-500 w-[70%] animate-pulse"></div>
+                    </div>
+                    <p class="font-bold text-xl">Spotify Volume</p>
+                    <p class="text-xs text-white/50">Bass Boosted</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-32 overflow-hidden">
+        <div class="mb-12 px-6 text-center">
+            <h2 class="font-display text-4xl font-bold">LIFE AT LUMINA</h2>
+        </div>
+        <div class="flex gap-4 animate-marquee hover:pause">
+            <div class="w-80 h-96 shrink-0 rounded-2xl overflow-hidden"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=400" class="w-full h-full object-cover"></div>
+            <div class="w-80 h-96 shrink-0 rounded-2xl overflow-hidden"><img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=400" class="w-full h-full object-cover"></div>
+            <div class="w-80 h-96 shrink-0 rounded-2xl overflow-hidden"><img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?q=80&w=400" class="w-full h-full object-cover"></div>
+            <div class="w-80 h-96 shrink-0 rounded-2xl overflow-hidden"><img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=400" class="w-full h-full object-cover"></div>
+            <div class="w-80 h-96 shrink-0 rounded-2xl overflow-hidden"><img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?q=80&w=400" class="w-full h-full object-cover"></div>
+            <div class="w-80 h-96 shrink-0 rounded-2xl overflow-hidden"><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=400" class="w-full h-full object-cover"></div>
+            <div class="w-80 h-96 shrink-0 rounded-2xl overflow-hidden"><img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=400" class="w-full h-full object-cover"></div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-[1400px] mx-auto grid lg:grid-cols-2 gap-16 items-center">
+            <div class="reveal">
+                <h2 class="font-display text-4xl font-bold mb-6">THE LAB.</h2>
+                <p class="text-white/70 mb-8 leading-relaxed">
+                    Our office in Dhanmondi is designed for collaboration. Open spaces, gaming zones for breaks, and a dedicated "Quiet Room" for deep work.
+                </p>
+                <div class="space-y-4">
+                    <div class="flex items-center gap-4">
+                        <i class="fa-solid fa-location-dot text-lumina-orange text-xl"></i>
+                        <div>
+                            <p class="font-bold">Dhanmondi, Dhaka</p>
+                            <p class="text-xs text-white/50">Road 5, House 12</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-4">
+                        <i class="fa-solid fa-mug-hot text-lumina-pink text-xl"></i>
+                        <div>
+                            <p class="font-bold">Unlimited Chai</p>
+                            <p class="text-xs text-white/50">Fuel for creativity</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="h-[400px] bg-white/10 rounded-3xl overflow-hidden relative reveal">
+                <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?q=80&w=1000" class="w-full h-full object-cover grayscale hover:grayscale-0 transition duration-700">
+                <div class="absolute bottom-6 left-6 bg-black/80 px-4 py-2 rounded-full">
+                    <span class="text-xs font-bold uppercase tracking-widest text-white">HQ View</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 bg-white/5 border-y border-white/10">
+        <div class="max-w-[1400px] mx-auto">
+            <h2 class="font-display text-3xl font-bold text-center mb-16">TROPHY CABINET</h2>
+            <div class="grid md:grid-cols-4 gap-8 text-center">
+                <div class="reveal">
+                    <i class="fa-solid fa-trophy text-4xl text-yellow-400 mb-4"></i>
+                    <h4 class="font-bold text-lg">Best Digital Campaign</h4>
+                    <p class="text-xs text-white/50">Bangladesh Brand Forum 2024</p>
+                </div>
+                <div class="reveal" style="transition-delay: 100ms;">
+                    <i class="fa-solid fa-medal text-4xl text-gray-400 mb-4"></i>
+                    <h4 class="font-bold text-lg">Web Design of Year</h4>
+                    <p class="text-xs text-white/50">Basis SoftExpo 2025</p>
+                </div>
+                <div class="reveal" style="transition-delay: 200ms;">
+                    <i class="fa-solid fa-award text-4xl text-lumina-orange mb-4"></i>
+                    <h4 class="font-bold text-lg">Top Startup Agency</h4>
+                    <p class="text-xs text-white/50">TechStick Awards</p>
+                </div>
+                <div class="reveal" style="transition-delay: 300ms;">
+                    <i class="fa-solid fa-star text-4xl text-lumina-pink mb-4"></i>
+                    <h4 class="font-bold text-lg">Most Viral Content</h4>
+                    <p class="text-xs text-white/50">Social Saver 2025</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6">
+        <div class="max-w-[1400px] mx-auto text-center">
+            <p class="text-white/40 font-bold uppercase tracking-[0.3em] mb-12">Friends & Partners</p>
+            <div class="flex flex-wrap justify-center gap-16 grayscale opacity-50">
+                <span class="text-2xl font-bold">AWS</span>
+                <span class="text-2xl font-bold">SHOPIFY</span>
+                <span class="text-2xl font-bold">META</span>
+                <span class="text-2xl font-bold">GOOGLE</span>
+                <span class="text-2xl font-bold">ADOBE</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-40 px-6 text-center relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-t from-purple-900/40 to-transparent"></div>
+        <div class="relative z-10 reveal">
+            <h2 class="font-display text-5xl md:text-7xl font-bold mb-8">ARE YOU ONE OF US?</h2>
+            <p class="text-white/60 mb-12 max-w-xl mx-auto">
+                We are always looking for misfits, rebels, and troublemakers. If you think normal is boring, come work with us.
+            </p>
+            <div class="flex justify-center gap-6">
+                <a href="contact.html" class="px-12 py-4 bg-white text-black font-bold uppercase tracking-widest rounded-full hover:bg-lumina-orange hover:text-white transition shadow-lg">
+                    See Openings
+                </a>
+                <a href="contact.html" class="px-12 py-4 border border-white text-white font-bold uppercase tracking-widest rounded-full hover:bg-white hover:text-black transition">
+                    Internship
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-[#050414] pt-20 pb-10 px-6 border-t border-white/10">
+        <div class="max-w-[1400px] mx-auto grid md:grid-cols-4 gap-12 mb-16">
+            <div>
+                <a href="#" class="flex items-center gap-2 group mb-6">
+                    <i class="fa-solid fa-bolt text-2xl text-lumina-orange"></i>
+                    <span class="font-display text-xl font-bold tracking-wider">LUMINA<span class="text-lumina-pink">.</span></span>
+                </a>
+                <p class="text-white/50 text-sm leading-relaxed">
+                    Dhaka's most vibrant digital agency. We combine strategy, design, and technology to build brands that matter.
+                </p>
+            </div>
+            <div>
+                <h5 class="font-display font-bold text-white mb-6">SITEMAP</h5>
+                <ul class="space-y-3 text-sm text-white/50">
+                    <li><a href="about.html" class="hover:text-lumina-orange transition">About Us</a></li>
+                    <li><a href="services.html" class="hover:text-lumina-orange transition">Services</a></li>
+                    <li><a href="work.html" class="hover:text-lumina-orange transition">Portfolio</a></li>
+                    <li><a href="pricing.html" class="hover:text-lumina-orange transition">Pricing</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-display font-bold text-white mb-6">SOCIALS</h5>
+                <ul class="space-y-3 text-sm text-white/50">
+                    <li><a href="#" class="hover:text-lumina-pink transition">Instagram</a></li>
+                    <li><a href="#" class="hover:text-lumina-pink transition">LinkedIn</a></li>
+                    <li><a href="#" class="hover:text-lumina-pink transition">Facebook</a></li>
+                    <li><a href="#" class="hover:text-lumina-pink transition">Dribbble</a></li>
+                </ul>
+            </div>
+            <div>
+                <h5 class="font-display font-bold text-white mb-6">VISIT US</h5>
+                <p class="text-white/50 text-sm leading-relaxed mb-4">
+                    House 12, Road 5, <br>
+                    Dhanmondi, Dhaka 1209.
+                </p>
+                <p class="text-white font-bold">+880 1711 000 000</p>
+                <p class="text-white font-bold">hello@lumina.bd</p>
+            </div>
+        </div>
+        <div class="text-center text-white/30 text-xs border-t border-white/5 pt-8">
+            &copy; 2026 Lumina Creative Ltd. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        // 1. Custom Cursor
+        const outer = document.querySelector('.cursor-outer');
+        const inner = document.querySelector('.cursor-inner');
+        
+        document.addEventListener('mousemove', (e) => {
+            inner.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+            outer.style.transform = `translate(${e.clientX - 20}px, ${e.clientY - 20}px)`;
+        });
+
+        document.querySelectorAll('a, button').forEach(el => {
+            el.addEventListener('mouseenter', () => {
+                outer.style.transform += " scale(1.5)";
+                outer.style.borderColor = "#ff4b1f";
+            });
+            el.addEventListener('mouseleave', () => {
+                outer.style.transform = outer.style.transform.replace(" scale(1.5)", "");
+                outer.style.borderColor = "#ff9068";
+            });
+        });
+
+        // 2. Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-[#0f0c29]/90', 'backdrop-blur-lg', 'shadow-xl');
+            } else {
+                nav.classList.remove('bg-[#0f0c29]/90', 'backdrop-blur-lg', 'shadow-xl');
+            }
+        });
+
+        // 3. Scroll Reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const scrollObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        revealElements.forEach(el => scrollObserver.observe(el));
+    </script>
+</body>
+</html>
